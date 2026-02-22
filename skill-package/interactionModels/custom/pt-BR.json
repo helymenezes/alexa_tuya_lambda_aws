@@ -1,0 +1,69 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "butss",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "HelloWorldIntent",
+          "slots": [],
+          "samples": [
+            "ola",
+            "oi",
+            "diga oi",
+            "diga ola mundo"
+          ]
+        },
+        {
+          "name": "TurnOnLightIntent",
+          "slots": [],
+          "samples": [
+            "acender a luz",
+            "ligar a luz",
+            "acenda a lampada",
+            "ligue a lampada",
+            "quero acender a luz"
+          ]
+        },
+        {
+          "name": "TurnOffLightIntent",
+          "slots": [],
+          "samples": [
+            "apagar a luz",
+            "desligar a luz",
+            "apague a lampada",
+            "desligue a lampada",
+            "quero apagar a luz"
+          ]
+        },
+        {
+          "name": "RunTapToRunIntent",
+          "slots": [],
+          "samples": [
+            "executar cena",
+            "rodar cena",
+            "ativar tap to run",
+            "executar tap to run",
+            "ativar rotina"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
