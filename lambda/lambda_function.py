@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import json
 import logging
 
 import ask_sdk_core.utils as ask_utils
@@ -221,4 +222,53 @@ sb.add_request_handler(IntentReflectorHandler())
 
 sb.add_exception_handler(CatchAllExceptionHandler())
 
-lambda_handler = sb.lambda_handler()
+_sdk_lambda_handler = sb.lambda_handler()
+
+
+def _simple_response(message: str) -> dict:
+    return {
+        "version": "1.0",
+        "sessionAttributes": {},
+        "response": {
+            "outputSpeech": {"type": "SSML", "ssml": f"<speak>{message}</speak>"},
+            "reprompt": {"outputSpeech": {"type": "SSML", "ssml": f"<speak>{message}</speak>"}},
+            "shouldEndSession": False,
+        },
+    }
+
+
+def _normalize_event(event):
+    if isinstance(event, str):
+        try:
+            event = json.loads(event)
+        except Exception:  # noqa: BLE001
+            return None
+
+    if not isinstance(event, dict):
+        return None
+
+    if isinstance(event.get("request"), dict):
+        return event
+
+    # Support API Gateway style payloads where Alexa envelope is inside body.
+    body = event.get("body")
+    if isinstance(body, str):
+        try:
+            parsed = json.loads(body)
+            if isinstance(parsed, dict) and isinstance(parsed.get("request"), dict):
+                return parsed
+        except Exception:  # noqa: BLE001
+            return None
+
+    return None
+
+
+def lambda_handler(event, context):
+    normalized_event = _normalize_event(event)
+    if normalized_event is None:
+        logger.error("Invalid event format for Alexa Skill: %s", event)
+        return _simple_response(
+            "Evento de teste invalido. Use um JSON de LaunchRequest da Alexa."
+        )
+
+    return _sdk_lambda_handler(normalized_event, context)

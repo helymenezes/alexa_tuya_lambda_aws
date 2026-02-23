@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "session": {
+    "new": false,
+    "sessionId": "SessionId.test.runTapToRun",
+    "application": {
+      "applicationId": "amzn1.ask.skill.2db392d3-eea8-49e8-98e8-3548882b2fb3"
+    },
+    "user": {
+      "userId": "amzn1.ask.account.test"
+    }
+  },
+  "context": {
+    "System": {
+      "application": {
+        "applicationId": "amzn1.ask.skill.2db392d3-eea8-49e8-98e8-3548882b2fb3"
+      },
+      "user": {
+        "userId": "amzn1.ask.account.test"
+      },
+      "device": {
+        "deviceId": "device-test",
+        "supportedInterfaces": {}
+      },
+      "apiEndpoint": "https://api.amazonalexa.com",
+      "apiAccessToken": "test"
+    }
+  },
+  "request": {
+    "type": "IntentRequest",
+    "requestId": "EdwRequestId.test.runTapToRun",
+    "timestamp": "2026-02-22T22:00:00Z",
+    "locale": "pt-BR",
+    "intent": {
+      "name": "RunTapToRunIntent",
+      "confirmationStatus": "NONE",
+      "slots": {}
+    }
+  }
+}
